@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Texture Pack Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Minecraft Texture Pack Editor</h1>
+            <input type="file" id="fileInput" accept=".zip">
+            <input type="text" id="searchInput" placeholder="Search textures..." style="display:none; margin-left: 20px; padding: 5px;">
+            <button id="downloadBtn" disabled>Download Pack</button>
+        </header>
+
+        <div id="assetGrid" class="asset-grid">
+            <!-- Images will be populated here -->
+        </div>
+
+        <!-- Editor Modal -->
+        <div id="editorModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="toolbar">
+                    <button id="undoBtn">Undo</button>
+                    <button id="redoBtn">Redo</button>
+                    <div style="width: 20px;"></div> <!-- Spacer -->
+                    <button id="pencilTool" class="active">Pencil</button>
+                    <button id="eraserTool">Eraser</button>
+                    <input type="color" id="colorPicker" value="#000000">
+                    <button id="zoomIn">Zoom In</button>
+                    <button id="zoomOut">Zoom Out</button>
+                    <span id="zoomLevel">100%</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="editorCanvas"></canvas>
+                </div>
+                <button id="saveImageBtn">Save Image to Pack</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
